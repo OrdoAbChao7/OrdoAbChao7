@@ -46,28 +46,6 @@
 
 ---
 
-### 📊 Token Usage
-
-<p align="center">
-  <a href="https://ordoabchao7.github.io/personal-blog/usage/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/usage-card-dark.svg" />
-      <img src="assets/usage-card-light.svg" alt="Cumulative token usage, cache hit rate, and the last 30 days" width="100%" />
-    </picture>
-    <br/>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/usage-heatmap-dark.svg" />
-      <img src="assets/usage-heatmap-light.svg" alt="Daily token usage over the last 53 weeks" width="100%" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <sub>Aggregated from per-call logs, refreshed daily · <a href="https://ordoabchao7.github.io/personal-blog/usage/">full record</a></sub>
-</p>
-
----
-
 ### 🚀 Featured Projects
 
 | Project | Description | Tech Stack |
