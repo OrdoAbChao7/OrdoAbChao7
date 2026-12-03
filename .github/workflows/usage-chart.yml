@@ -1,0 +1,45 @@
+name: Refresh token usage charts
+
+on:
+  schedule:
+    - cron: "15 12 * * *"   # 20:15 UTC+8, just after the blog publishes its daily snapshot
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/render_usage.py"
+      - ".github/workflows/usage-chart.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: usage-chart
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render SVGs from the published snapshot
+        run: python scripts/render_usage.py --allow-stale
+
+      - name: Commit when the numbers changed
+        run: |
+          if git diff --quiet -- assets; then
+            echo "usage charts unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "chore(usage): refresh token usage charts"
+          git push
